@@ -46,7 +46,7 @@ jobs:
       - name: Build and Push Multi-Stage Image
         run: |
           IMAGE_URI="${REGISTRY}/${IMAGE_NAME,,}:${{ steps.vars.outputs.short_sha }}"
-          docker build -t "${IMAGE_URI}" .
+          docker build --provenance=false -t "${IMAGE_URI}" .
           docker push "${IMAGE_URI}"
 
   deploy-k3d:
